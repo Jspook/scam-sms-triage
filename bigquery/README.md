@@ -32,6 +32,7 @@ python bigquery/src/cost_compare.py
 python -m pytest -q bigquery/tests
 ```
 ตารางใน sandbox หมดอายุใน 60 วัน ถ้าหายให้รัน export + load ใหม่
+ถ้าตารางหาย ให้รัน python bigquery/src/reload.py
 
 ## ผลลัพธ์ (รันวันที่ 2026-12-08)
 จำนวนแถว: DuckDB = Parquet = BigQuery = 4,850

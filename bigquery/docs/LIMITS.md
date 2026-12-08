@@ -12,4 +12,4 @@
    สัดส่วน bytes ที่ลดลงใน COST.md จะมีความหมายเมื่อข้อมูลใหญ่ขึ้นเท่านั้น
 6. **ข้อจำกัดของ sandbox** ตารางและ partition หมดอายุใน 60 วัน, ใช้ DML/streaming ไม่ได้
    ต้องรัน export + load ใหม่เมื่อข้อมูลหาย
-   ตรวจด้วย sql/check_url_vs_label.sql: with_url = scam = both = 1,701
+ตรวจด้วย sql/check_url_vs_label.sql: with_url = scam = both = 1,701
