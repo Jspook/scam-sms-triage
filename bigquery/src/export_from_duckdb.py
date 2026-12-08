@@ -12,9 +12,17 @@ TABLES = {"triage": "mart.triage", "reports": "clean.reports"}
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(DB), read_only=True)
+    # sandbox ลบ partition ที่เก่ากว่า 60 วัน จึงเลื่อนทุกแถวเท่ากันให้วันล่าสุด = เมื่อวาน
+    shift = con.execute(
+        "SELECT date_diff('day', max(reported_at)::DATE, current_date) - 1 FROM mart.triage"
+    ).fetchone()[0]
+    print(f"shift reported_at by {shift} days")
     for name, table in TABLES.items():
         path = (OUT / f"{name}.parquet").as_posix()
-        con.execute(f"COPY (SELECT * FROM {table}) TO '{path}' (FORMAT PARQUET)")
+        con.execute(f"""
+            COPY (SELECT * REPLACE (reported_at + to_days({shift}) AS reported_at) FROM {table})
+            TO '{path}' (FORMAT PARQUET)
+        """)
         n_db = con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
         n_file = con.execute(f"SELECT count(*) FROM read_parquet('{path}')").fetchone()[0]
         print(f"{table}: duckdb={n_db} parquet={n_file} -> {path}")
