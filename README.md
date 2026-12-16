@@ -1,5 +1,7 @@
 # scam-sms-triage
 
+**ภาษาไทย** | [English](README.en.md)
+
 โปรเจกต์ไปป์ไลน์ข้อมูล (data pipeline) ขนาดเล็ก พร้อมโมเดลพื้นฐาน เพื่อจัดลำดับรายงาน SMS หลอกลวง ให้รายงานที่น่าจะเป็นของจริงถูกตรวจก่อน
 
 > **สถานะ:** Phase 3 (Triage output): มีคะแนนจัดลำดับจากโมเดล ตาราง `mart.triage` ที่จัดอันดับแล้ว และหน้า Streamlit แสดง top 20 ดูแผนทั้งหมดที่ [docs/ROADMAP.md](docs/ROADMAP.md)
